@@ -1,0 +1,4 @@
+{"prompt":"How do I back up a SQLite database safely?","response":"Use the SQLite backup API or VACUUM INTO.","model":"stub-sqlite-v1"}
+{"prompt":"How do I verify a SQLite backup?","response":"Run PRAGMA integrity_check on the restored copy before replacing the original.","model":"stub-sqlite-v1"}
+{"prompt":"Can I copy a SQLite file while it is open?","response":"A plain file copy can miss writes. Use the backup API or VACUUM INTO for a consistent snapshot.","model":"stub-sqlite-v1"}
+{"prompt":"How should I rotate SQLite backup files?","response":"Keep dated snapshots and delete old ones only after a restore check passes.","model":"stub-sqlite-v1"}
