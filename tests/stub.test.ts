@@ -33,6 +33,11 @@ describe("fixture loading", () => {
     await writeFile(file, '{"prompt":"same","response":"one"}\n{"prompt":" SAME ","response":"two"}\n', "utf8");
     await assert.rejects(() => loadFixtures(file), /duplicate prompt/);
   });
+  it("rejects a file with no fixture lines", async () => {
+    const file = join(dir, "empty.jsonl");
+    await writeFile(file, "\n\n", "utf8");
+    await assert.rejects(() => loadFixtures(file), /fixture file is empty/);
+  });
 });
 
 describe("http stub", () => {
