@@ -62,6 +62,15 @@ Request body:
 
 Unmatched prompts return `404` with `error: "no_fixture"` and `prompt_hash`. Malformed JSON returns `400`. Request bodies over 1 MiB return `413`.
 
+## Error responses
+
+| Status | Error | When |
+| --- | --- | --- |
+| 400 | `prompt_required` | Body is JSON but prompt is missing or blank. |
+| 400 | parser message | Body is not valid JSON. |
+| 404 | `no_fixture` | No fixture matches the normalized prompt. |
+| 413 | `body_too_large` | Request body exceeds 1 MiB. |
+
 ## Project layout
 
 - `src/cli.ts` parses flags and starts the server.
